@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101A30">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Somewhere Between 50 Days</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bubbles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Page sections">
+    <a class="nav-mark" href="#entrance" aria-label="Back to beginning">S<span>50</span></a>
+    <a class="evo-nav-link" href="#jellyfish-evolution">PLAY THE CHALLENGE <span aria-hidden="true">›</span></a>
+    <button class="music-nav-toggle" id="musicNavToggle" type="button" aria-pressed="false" aria-label="Play background music">
+      <span aria-hidden="true">♫</span> Music
+    </button>
+  </nav>
+  <audio class="background-music-audio" id="backgroundMusic" preload="none" hidden></audio>
+  <div class="background-music-controls" role="group" aria-label="Background music controls">
+    <span class="music-control-note" aria-hidden="true">♫</span>
+    <label class="music-control-label" for="musicTrackSelect">Choose song</label>
+    <select id="musicTrackSelect" aria-label="Choose background song"></select>
+    <button class="music-control-button music-play-toggle" id="musicPlayToggle" type="button" aria-label="Play background music" aria-pressed="false">
+      <span id="musicPlayIcon" aria-hidden="true">▶</span>
+    </button>
+    <button class="music-control-button music-mute-toggle" id="musicMuteToggle" type="button" aria-label="Mute background music" aria-pressed="false">
+      <span id="musicMuteIcon" aria-hidden="true">♫</span>
+    </button>
+    <span class="music-playback-status" id="musicPlaybackStatus" aria-live="polite">OFF</span>
+  </div>
+
+  <main>
+    <section class="hero section" id="entrance" data-section="Entrance">
+      <svg class="hero-landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="heroDistantMountains" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#66749f" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#293555" stop-opacity=".78"/>
+          </linearGradient>
+          <linearGradient id="heroNearMountains" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#34436b"/>
+            <stop offset="1" stop-color="#1b2747"/>
+          </linearGradient>
+          <pattern id="heroPines" width="150" height="190" patternUnits="userSpaceOnUse">
+            <path d="M28 190 51 130H40l24-49H53L78 25l25 56H91l24 49h-12l23 60Z" fill="#121d38"/>
+            <path d="m105 190 17-44h-9l19-38-11-1 19-43 19 43-11 1 19 38h-9l17 44Z" fill="#182440" opacity=".9"/>
+          </pattern>
+        </defs>
+        <path d="M0 575c75-28 116-103 213-98 77 5 91 66 164 52 88-16 99-113 195-107 93 6 109 95 191 86 83-9 99-104 191-99 83 5 101 93 184 90 84-3 110-76 195-66 89 11 120 62 267 67v400H0Z" fill="url(#heroDistantMountains)"/>
+        <path d="M0 665c88-41 136-101 225-91 74 9 105 63 178 47 80-17 93-85 175-82 89 3 113 82 195 76 81-6 99-91 185-88 91 2 110 83 191 88 90 6 110-66 194-64 70 2 126 43 257 51v298H0Z" fill="url(#heroNearMountains)"/>
+        <path d="M0 752h1600v148H0Z" fill="url(#heroPines)"/>
+        <path d="M0 852c77 10 119-35 188-28 68 7 82 35 148 24 72-11 91-50 160-42 65 8 78 39 146 32 70-7 90-41 157-37 75 4 87 36 160 35 72-1 88-25 151-23 81 2 122 30 220 20v67H0Z" fill="#111a32" opacity=".92"/>
+      </svg>
+      <span class="hero-moon" aria-hidden="true"></span>
+      <div class="hero-stars" aria-hidden="true">
+        <span class="hero-star hero-star-one">✦</span>
+        <span class="hero-star hero-star-two">✧</span>
+        <span class="hero-star hero-star-three">✦</span>
+        <span class="hero-star hero-star-four">✧</span>
+      </div>
+      <img class="hero-character hero-character-girl" src="assets/images/hero-girl.png" alt="" aria-hidden="true">
+      <img class="hero-character hero-character-boy" src="assets/images/hero-boy.png" alt="" aria-hidden="true">
+      <div class="hero-content reveal">
+        <p class="eyebrow">A SMALL WEBSITE - FOR A PARTICULAR PERSON</p>
+        <h1>Well, look who<br><em>wandered here.</em></h1>
+        <p class="hero-subtitle">For someone who never asked for a website, but somehow became the reason for one.</p>
+        <a class="primary-button" href="#timeline">Dive in, Jelly Fish <span>→</span></a>
+        <p class="hero-footer">No occasion. No agenda. Just a thought at 8 PM.</p>
+        <div class="secret-note">
+          <button type="button" aria-expanded="false">a tiny postscript <span aria-hidden="true">✦</span></button>
+          <p hidden>P.S. No hidden agenda — just a little thank you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section section" id="timeline" data-section="Timeline">
+      <div class="timeline-photo photo-windows" aria-hidden="true"></div>
+      <div class="timeline-photo photo-blue" aria-hidden="true"></div>
+      <div class="section-heading reveal">
+        <p class="section-number">01 / THE LITTLE TIMELINE</p>
+        <h2>8 October — 27 November. <em>50 little days.</em></h2>
+      </div>
+      <div class="day-counter reveal" aria-label="Days since October 8">
+        <div><strong id="dayCount">50</strong><span>days of knowing</span></div>
+        <p>50 days, give or take a time zone</p>
+      </div>
+      <div class="memory-gallery reveal" aria-label="A gallery of 50 days">
+        <button class="memory-card memory-card-one" type="button" aria-label="Reveal a note about the beginning" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85" alt="A soft sunrise over a quiet landscape">
+          <span class="memory-date">08 OCT</span>
+          <div><small>01</small><h3>The beginning</h3><p>No announcement. Just an ordinary day becoming less ordinary.</p></div>
+          <span class="memory-note" aria-hidden="true">An ordinary day, kept a little closer.</span>
+        </button>
+        <button class="memory-card memory-card-two" type="button" aria-label="Reveal a note about random conversations" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1527856263669-12c3a0af2aa6?auto=format&fit=crop&w=700&q=85" alt="Warm evening light and a comfortable desk">
+          <span class="memory-date">THE FIRST DAYS</span>
+          <div><small>02</small><h3>Random conversations</h3><p>AP and Hyderabad entered the chat, obviously.</p></div>
+          <span class="memory-note" aria-hidden="true">The best tangents never announce themselves.</span>
+        </button>
+        <button class="memory-card memory-card-three" type="button" aria-label="Reveal a note about the little details" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=85" alt="A small arrangement of flowers">
+          <span class="memory-date">LITTLE DETAILS</span>
+          <div><small>03</small><h3>The things noticed</h3><p>You remembered more than you probably realise.</p></div>
+          <span class="memory-note" aria-hidden="true">Being noticed can be its own kind of kindness.</span>
+        </button>
+        <button class="memory-card memory-card-four" type="button" aria-label="Reveal a note about games" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=700&q=85" alt="A colourful game and playful detail">
+          <span class="memory-date">ONGOING DEBATE</span>
+          <div><small>04</small><h3>Games, apparently</h3><p>Chess, UNO, puzzles — excellent research. Almost suspicious.</p></div>
+          <span class="memory-note" aria-hidden="true">Still counting games as quality time.</span>
+        </button>
+        <button class="memory-card memory-card-five" type="button" aria-label="Reveal a note about this little pause" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=85" alt="A quiet blue evening skyline">
+          <span class="memory-date">27 NOV</span>
+          <div><small>05</small><h3>A little pause</h3><p>A small pause to say: this meant more than it looked like.</p></div>
+          <span class="memory-note" aria-hidden="true">Some things can simply be appreciated while they exist.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="letter-section section" id="letter" data-section="Letter">
+      <div class="letter-tape" aria-hidden="true"></div>
+      <div class="letter-options">
+        <button class="envelope-button" id="letterEnvelope" type="button" aria-expanded="false" aria-controls="letterShell">
+          <span class="envelope-art" aria-hidden="true"><i></i><b>✦</b></span>
+          <span class="envelope-label">A letter, whenever you're ready <span>open it →</span></span>
+        </button>
+        <button class="envelope-button" id="futureLetterEnvelope" type="button" aria-expanded="false" aria-controls="futureLetterShell">
+          <span class="envelope-art" aria-hidden="true"><i></i><b>✦</b></span>
+          <span class="envelope-label">A letter, for ur future self <span>open it →</span></span>
+        </button>
+      </div>
+      <div class="letter-shell reveal" id="letterShell" hidden>
+        <aside class="letter-meta">
+          <p>A LITTLE NOTE</p>
+          <strong>OCT. 08<br>— NOV. 27</strong>
+          <span>for Jelly Fish</span>
+        </aside>
+        <article class="letter">
+          <p class="letter-kicker">A PERSONAL NOTE</p>
+          <h2>I don't think I've said<br><em>this properly.</em></h2>
+          <p class="dear">Dear Jelly Fish,</p>
+          <p>I genuinely don't know where to begin. Or perhaps I have too many things to say and absolutely no idea how to arrange them.</p>
+          <p>It's funny how some people enter your life without any particular announcement, and somehow, a few days later, you find yourself appreciating the smallest things about their presence.</p>
+          <p>One thing I really want to thank you for is being available, especially during the times I needed someone the most. Sometimes, knowing that someone is just a phone call away makes a difference that is difficult to explain.</p>
+          <p>We haven't necessarily had countless conversations about our weaknesses, the things that hurt us, or everything happening behind the scenes. But somehow, the way you notice even the smallest details about me is something I don't think I'll forget. And honestly, I don't want to.</p>
+          <p>There have been complications from my side, from yours, and probably a few moments when neither of us knew what to make of things. And yes, choosing games over conversations was an interesting experience of its own. <span class="laugh">😂</span></p>
+          <p>But there's something else I haven't properly expressed.</p>
+          <p>Before you came along, I would often look for reasons to escape certain spaces, conversations and things from my everyday routine. But somewhere along the way, I stopped looking for those escape routes. Not because you asked me to, not because I owed anyone an explanation, but simply because I found something I didn't particularly feel like walking away from.</p>
+          <p>And I consider myself quite lucky that our paths happened to cross.</p>
+          <p>About expectations — I respect the idea of having none. I genuinely do. I believe respecting each other's boundaries and individual lives is important, and I have no intention of crossing those lines.</p>
+          <p>I just wanted to make these days feel a tiny bit special. Maybe not even 1%. Let's call it 0.5%. That's all. No compulsions, no hidden agenda, no obligation to react in a particular way.</p>
+          <p>And today, at around 8 PM, I randomly realised that it had been almost 50 days since October 8. So here I am, doing something a little unusual with absolutely no occasion to justify it.</p>
+          <div class="signature">
+            <span>— From someone who randomly decided</span>
+            <strong>her Jelly Fish deserved a website.</strong>
+            <b>🪼</b>
+          </div>
+        </article>
+      </div>
+      <div class="letter-shell future-letter-shell reveal" id="futureLetterShell" hidden>
+        <aside class="letter-meta">
+          <p>A NOTE FOR LATER</p>
+          <strong>FOR YOUR<br>FUTURE SELF</strong>
+          <span>still rooting for you</span>
+        </aside>
+        <article class="letter">
+          <p class="letter-kicker">A LETTER FOR YOUR FUTURE SELF</p>
+          <h2>To the you who made it<br><em>and the you still trying.</em></h2>
+          <p class="dear">To the version of you who made it, and to the version of you who is still trying…</p>
+          <p>I don't know where life will take you, how many films you'll be a part of, how many characters you'll get to portray, or how long it'll take for the dream you've carried to finally become your reality.</p>
+          <p>But one thing I know for sure is that I genuinely pray that every little opportunity you're getting today turns into something so much bigger tomorrow... naku nee kosam oka dillema undee starting lo enti enta attitude chupistunadu aslaa wht is he exactly ani but epudu aitee shoot ninchi vachii , naku scene explain chestavooo i can sense the happiness ... aa time anipistadiii alot more to go ani...</p>
+          <p>Nuvvu ippudu chestunna prati chinna role, prati opportunity, nee dream ki oka stepping stonee.... Maybe these aren't the biggest moments yet, but I hope someday these very moments become the stories you proudly tell to ur tiny kids - sorry kid kada marchipoyaa...</p>
+          <p>And honestly, I don't think I admire you just because of where you might reach someday. I admire you for the passion you carry right now, for the way your eyes light up when acting comes into the conversation, for the fact that you have a dream and you're willing to keep showing up for it.</p>
+          <p>Nijanga cheppalante... i really admire u for few things ( very few eheeh oka 64.2% ) Not because you've achieved everything already, but because of how deeply you wish to achieve it. SINCERE ga multitasking btw the careers is really a tough choice but i strongly belive - aipotadi ...</p>
+          <p>I pray that every milestone, no matter how small it seems today, brings you a little closer to the life you've imagined for yourself.</p>
+          <p>I hope you get to stand in front of cameras someday not as someone waiting for an opportunity, but as someone whose journey itself becomes a story worth telling.</p>
+          <p>Life ela turn aina, nee journey lo enni ups and downs vachina, nuvvu nee meeda nammakam pogottukoku...fingers crossed... I hope you never let a temporary setback make you question a permanent passion.</p>
+          <p>And if life turns out differently along the way, if the roads get longer, if the waiting gets harder, if things don't happen the way you've imagined them, please never let that make you doubt the person you are.... apudu aa time lo u can info me - i will do blackmagic - one min lo mind change chesestaaa haha .. Because, trust me, you have already won in so many ways that the world may not yet know how to measure.</p>
+          <p>Whatever comes your way, I genuinely believe you're going to excel.</p>
+          <p>So, to your future self, I hope you're proud. I hope you're happy. I hope you still have that same fire in you, even if the world has finally started recognising it. And I hope, when you read this someday, you remember that someone was rooting for you long before the biggest milestones, long before the headlines, long before the world knew your name.... reminding u - theatre lo neetho patu moviee chusiii gatiga araliii is still counting ...</p>
+          <p>You've already won a/c to me... The rest is just the world catching up. 🤍</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="archive-section section" id="archive" data-section="Archive">
+      <div class="archive-window" aria-hidden="true"></div>
+      <div class="section-heading reveal">
+        <p class="section-number">02 / THE JELLY FISH ARCHIVE</p>
+        <h2>A species <em>of its own.</em></h2>
+      </div>
+    </section>
+
+    <section class="appreciation-section section" id="appreciations" data-section="Appreciation">
+      <div class="section-heading reveal">
+        <p class="section-number">03 / THINGS I APPRECIATE</p>
+        <h2>The little things<br><em>were never little.</em></h2>
+      </div>
+      <p class="flashcards-prompt">A few things that feel very us — flip a card. ✦</p>
+      <div class="appreciation-flashcards" aria-label="Ten little things that feel like us">
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: sharing random things" aria-pressed="false">
+          <span class="card-face card-front"><b>01 · NO FILTER</b><span class="appreciation-card-emoji" aria-hidden="true">🤪</span><strong>Sharing the random<br>shit we can</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>Conversations<br>without a script.</strong><small>No topic too random; the side quests are the best part. 😜</small></span>
+        </button>
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: compliments that go unrecognised" aria-pressed="false">
+          <span class="card-face card-front"><b>02 · NICE TRY</b><span class="appreciation-card-emoji" aria-hidden="true">😅</span><strong>Complimenting, just to find<br>no one takes it as one</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>Compliment delivered.<br>Compliment dodged.</strong><small>One of these days, one might actually land. 😌</small></span>
+        </button>
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: coincidental guesses" aria-pressed="false">
+          <span class="card-face card-front"><b>03 · COINCIDENCE?</b><span class="appreciation-card-emoji" aria-hidden="true">🔮</span><strong>Guessing things that are<br>purely coincidental</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>Not mind-reading.<br>Probably.</strong><small>Our guesses are oddly accurate — pure coincidence, obviously. ✨</small></span>
+        </button>
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: Ganesh Chaturthi in Mumbai" aria-pressed="false">
+          <span class="card-face card-front"><b>04 · FESTIVE HEART</b><span class="appreciation-card-emoji" aria-hidden="true">🐘</span><strong>Love for Ganesh Chaturthi<br>in Mumbai</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>Mumbai in festive<br>mode hits different.</strong><small>Ganpati, the city, the lights — all the good vibes. 🥁</small></span>
+        </button>
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: Kendriya Vidyalaya memories" aria-pressed="false">
+          <span class="card-face card-front"><b>05 · BACK IN THE DAY</b><span class="appreciation-card-emoji" aria-hidden="true">🎒</span><strong>Kendriya Vidyalaya<br>memories</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>Old school days,<br>still bookmarked.</strong><small>Some memories never really leave the classroom. 📚</small></span>
+        </button>
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: situation-based brain tests" aria-pressed="false">
+          <span class="card-face card-front"><b>06 · THINK FAST</b><span class="appreciation-card-emoji" aria-hidden="true">🧠</span><strong>Situation-based questions<br>to test each other's brains</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>Hypothetical situations.<br>Serious brain workouts.</strong><small>There is always one more “what would you do?” 🤔</small></span>
+        </button>
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: attitude hiding originality" aria-pressed="false">
+          <span class="card-face card-front"><b>07 · THE FRONT</b><span class="appreciation-card-emoji" aria-hidden="true">😎</span><strong>Lots of attitude<br>to hide our originality</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>A little attitude.<br>One-of-a-kind underneath.</strong><small>Originality: impossible to hide for long. ✨</small></span>
+        </button>
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: movies, fun and laughter" aria-pressed="false">
+          <span class="card-face card-front"><b>08 · MOVIE NIGHT</b><span class="appreciation-card-emoji" aria-hidden="true">🎬</span><strong>Love for movies,<br>fun &amp; laughter</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>Good films.<br>Loud laughs.</strong><small>And maybe one more scene before calling it a night. 🍿</small></span>
+        </button>
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: inner peace over love dilemmas" aria-pressed="false">
+          <span class="card-face card-front"><b>09 · PEACE FIRST</b><span class="appreciation-card-emoji" aria-hidden="true">🕊️</span><strong>Prioritising inner peace<br>over love dilemmas</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>Peace first.<br>Dilemmas can wait.</strong><small>Protecting your calm is its own kind of love. 🌿</small></span>
+        </button>
+        <button class="appreciation-flashcard" type="button" aria-label="Flip card: Andhra and Hyderabad debates" aria-pressed="false">
+          <span class="card-face card-front"><b>10 · THE GREAT DEBATE</b><span class="appreciation-card-emoji" aria-hidden="true">📍</span><strong>Constant fights over<br>Andhra and Hyderabad</strong><small>Tap to flip ✦</small></span>
+          <span class="card-face card-back"><strong>Andhra vs Hyderabad.<br>The debate lives on.</strong><small>Different sides, same endless conversation. 🗣️</small></span>
+        </button>
+      </div>
+      <div class="masonry" aria-label="Things appreciated">
+        <article class="masonry-card masonry-photo reveal">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85" alt="Someone using a phone at a desk">
+          <span>01 · AVAILABILITY</span>
+          <span class="masonry-caption">Sometimes knowing someone is a phone call away makes all the difference.</span>
+        </article>
+        <article class="masonry-card quote-card reveal">
+          <span class="masonry-number">02</span>
+          <p>Remembering<br><em>tiny details.</em></p>
+          <small>Sometimes the smallest observations feel like being seen.</small>
+        </article>
+        <article class="masonry-card handwriting-card reveal">
+          <span>03</span>
+          <p>making space<br>without asking<br>for explanations</p>
+        </article>
+        <article class="masonry-card photo-tall reveal">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=85" alt="Coffee shared at a cosy table">
+          <div><span>04 · PRESENCE</span><p>Showing up, even while life stayed complicated.</p></div>
+          <button class="photo-secret" type="button" aria-expanded="false" aria-label="Reveal a little note about being there">✦</button>
+          <span class="masonry-caption" aria-hidden="true">Being there doesn't have to be grand to matter.</span>
+        </article>
+        <article class="masonry-card small-note reveal">
+          <span>05</span>
+          <p>ordinary days,<br><em>slightly different.</em></p>
+        </article>
+        <article class="masonry-card flower-card reveal">
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=85" alt="Soft flowers in sunlight">
+          <span>you noticed</span>
+        </article>
+      </div>
+      <section class="personal-gallery" aria-labelledby="personal-gallery-title">
+        <header class="personal-gallery-heading reveal">
+          <p class="personal-gallery-kicker">A LITTLE PHOTO &amp; VIDEO ALBUM</p>
+          <h3 id="personal-gallery-title">Little moments, <em>kept close.</em></h3>
+          <p>A few favorite snapshots and the clips that still make me smile.</p>
+        </header>
+        <div class="personal-photo-grid" aria-label="Personal photos">
+          <figure class="personal-photo-card reveal">
+            <img src="assets/images/WhatsApp%20Image%202026-11-26%20at%2021.27.47.jpeg" alt="A UNO game screenshot with a colorful card at the center" loading="lazy" decoding="async">
+            <figcaption><span>01</span> UNO energy</figcaption>
+          </figure>
+          <figure class="personal-photo-card reveal">
+            <img src="assets/images/WhatsApp%20Image%202026-11-26%20at%2021.27.48.jpeg" alt="A UNO game screenshot showing the players' cards" loading="lazy" decoding="async">
+            <figcaption><span>02</span> The great rivalry</figcaption>
+          </figure>
+          <figure class="personal-photo-card reveal">
+            <img src="assets/images/WhatsApp%20Image%202026-11-26%20at%2021.27.48%20(1).jpeg" alt="A portrait with a playful beard filter" loading="lazy" decoding="async">
+            <figcaption><span>03</span> A very convincing disguise</figcaption>
+          </figure>
+          <figure class="personal-photo-card reveal">
+            <img src="assets/images/WhatsApp%20Image%202026-11-26%20at%2021.27.49.jpeg" alt="A portrait with a spooky skeleton face filter" loading="lazy" decoding="async">
+            <figcaption><span>04</span> A little filter magic</figcaption>
+          </figure>
+          <figure class="personal-photo-card reveal">
+            <img src="assets/images/WhatsApp%20Image%202026-11-26%20at%2021.51.17.jpeg" alt="A chess screenshot with a playful question about where the king is" loading="lazy" decoding="async">
+            <figcaption><span>05</span> Chess, but dramatic</figcaption>
+          </figure>
+        </div>
+        <div class="personal-video-section">
+          <div class="personal-video-heading reveal">
+            <h4>And a few little replays <span aria-hidden="true">♫</span></h4>
+            <p>Press play for a memory. Your background music can keep playing, too.</p>
+          </div>
+          <div class="personal-video-grid" aria-label="Personal videos">
+            <figure class="personal-video-card reveal">
+              <video controls playsinline preload="metadata" poster="assets/images/video-01.jpg" aria-label="Play video 1">
+                <source src="assets/videos/1.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <p class="video-note-popup" role="status" aria-live="polite" aria-hidden="true">The way u flaunted poeple love seeing u in black shirt - and indeed its 80% true .. ur too cute that day</p>
+              <figcaption><span>01</span> A black-shirt moment</figcaption>
+            </figure>
+            <figure class="personal-video-card reveal">
+              <video controls playsinline preload="metadata" poster="assets/images/video-02.jpg" aria-label="Play video 2">
+                <source src="assets/videos/2.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <p class="video-note-popup" role="status" aria-live="polite" aria-hidden="true">The way u made me fool by having just nrml water instead of chillipowder and sugar water too bad</p>
+              <figcaption><span>02</span> The water plot twist</figcaption>
+            </figure>
+            <figure class="personal-video-card reveal">
+              <video controls playsinline preload="metadata" poster="assets/images/video-03.jpg" aria-label="Play video 3">
+                <source src="assets/videos/3.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <p class="video-note-popup" role="status" aria-live="polite" aria-hidden="true">The way ur multitaskinggg and acting safe infront of ur frnds ...</p>
+              <figcaption><span>03</span> Multitasking mode</figcaption>
+            </figure>
+            <figure class="personal-video-card reveal">
+              <video controls playsinline preload="metadata" poster="assets/images/video-04.jpg" aria-label="Play video 4">
+                <source src="assets/videos/4.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <p class="video-note-popup" role="status" aria-live="polite" aria-hidden="true">The way ur questioning my life choices eehe</p>
+              <figcaption><span>04</span> Questioning life choices</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="wish-section section" id="wish" data-section="Wish">
+      <div class="wish-glow"></div>
+      <div class="wish-content reveal">
+        <p class="section-number">04 / NO EXPECTATIONS, JUST A WISH</p>
+        <h2>Wherever this goes...</h2>
+        <p>I genuinely wish for it to remain healthy. I hope we continue to respect each other's worlds, understand each other's silences, laugh over random things and never feel the need to force anything.</p>
+        <p class="wish-handwritten">Some people don't need a grand occasion to be appreciated.<br>Sometimes, simply being there is enough.</p>
+        <span>And this is just my little way of saying thank you.</span>
+        <div class="star-story">
+          <p class="star-caption">50 days, tucked into a tiny constellation.</p>
+          <div class="constellation" role="group" aria-label="A constellation of 50 stars, one for each day"></div>
+          <p class="star-message" aria-live="polite">Choose a star. Keep a little moment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-section section" id="final" data-section="Final">
+      <div class="jelly jelly-final" aria-hidden="true">
+        <div class="jelly-dome"><i></i><i></i><i></i></div>
+        <div class="jelly-tentacles"><b></b><b></b><b></b><b></b></div>
+      </div>
+      <div class="final-content reveal">
+        <p class="section-number">05 / THE FINAL LITTLE SURPRISE</p>
+        <h2>Anyway, that's enough<br><em>emotional content for today.</em></h2>
+        <p>You can return to being your usual Jelly Fish now.<br>This website never happened. <span>(Except it did.)</span></p>
+        <button class="primary-button final-button" type="button" aria-expanded="false">One last thing? <span>→</span></button>
+        <div class="final-reveal" role="status" aria-live="polite" aria-hidden="true">
+          <p>Thank you for being a part of these 50 days.<br>Take care of yourself, you little aquatic creature.</p>
+          <b>🪼</b>
+        </div>
+        <blockquote>“Not every beautiful thing needs a name, a timeline or a destination. Some things can simply be appreciated while they exist.” <span>🪼💙</span></blockquote>
+      </div>
+    </section>
+
+    <section class="weather-section section" id="inner-weather" aria-labelledby="weather-title">
+      <div class="weather-sun" aria-hidden="true"></div>
+      <div class="weather-doodles" aria-hidden="true">
+        <span class="weather-doodle doodle-star-one">✦</span>
+        <span class="weather-doodle doodle-star-two">✧</span>
+        <span class="weather-doodle doodle-flower">✿</span>
+        <span class="weather-doodle doodle-heart">♡</span>
+        <span class="weather-doodle doodle-cloud">☁</span>
+      </div>
+
+      <header class="weather-heading reveal">
+        <p class="weather-kicker">A LITTLE EMOTIONAL WEATHER CHECK · 05</p>
+        <h2 id="weather-title">WHEN U FEEL OFF <em>-TRUST ME THIS GONA HELP U! ☁️</em></h2>
+        <p class="weather-prompt">What's the weather inside you today?</p>
+        <p class="weather-subtitle">Whatever's going on in that head of yours, let's find a little something for it.</p>
+        <span class="weather-note">10 moods. A little wisdom. A little reminder that you're doing okay.</span>
+      </header>
+
+      <div class="weather-mood-grid" role="group" aria-label="Choose a mood"></div>
+
+      <article class="weather-quote-card" id="weatherQuoteCard" aria-live="polite" hidden>
+        <span class="quote-tape" aria-hidden="true"></span>
+        <div class="weather-quote-content">
+          <blockquote id="weatherQuote"></blockquote>
+          <button class="weather-expand" id="weatherExpand" type="button" aria-label="Show the little example" aria-expanded="false" aria-controls="weatherDetails">
+            <span class="weather-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="weather-details" id="weatherDetails" aria-hidden="true">
+            <div class="weather-example">
+              <span class="weather-example-icon" id="weatherExampleIcon" aria-hidden="true">☁️</span>
+              <div>
+                <p>The little example ☁️</p>
+                <span id="weatherExample"></span>
+              </div>
+            </div>
+            <p class="weather-cheer" id="weatherCheer"></p>
+          </div>
+        </div>
+      </article>
+
+      <footer class="weather-footer">
+        <p>Whatever the weather today, you don't have to figure it all out at once. ☁️</p>
+        <span>Take what you need. Leave the rest for another day.</span>
+      </footer>
+    </section>
+
+    <section class="evolution-section" id="jellyfish-evolution" aria-labelledby="evolution-title">
+      <div class="evo-underwater" aria-hidden="true">
+        <span class="evo-plant evo-plant-one"></span>
+        <span class="evo-plant evo-plant-two"></span>
+        <span class="evo-star evo-star-one">✦</span>
+        <span class="evo-star evo-star-two">✧</span>
+        <span class="evo-star evo-star-three">✦</span>
+      </div>
+      <header class="evo-heading">
+        <p class="evo-kicker">A BRAND-NEW LITTLE ADVENTURE · 06</p>
+        <h2 id="evolution-title">Jellyfish Evolution <em>– The Poorvi Appreciation Challenge</em></h2>
+        <p>Meet your new tiny friend, pick a colour, and answer your way to jellyfish greatness.</p>
+      </header>
+
+      <div class="evo-game">
+        <section class="evo-companion-panel" aria-label="Your jellyfish companion">
+          <div class="evo-companion-top">
+            <span class="evo-stage-pill" id="evoStage">STAGE 1 · BABY</span>
+            <button class="evo-restart" id="evoRestart" type="button">↻ Restart</button>
+          </div>
+          <div class="evo-speech" id="evoSpeech" aria-live="polite">Hiii! I'm Bubbles! I'm just a tiny baby. Pick my colour and let's make a splash! 🪼</div>
+          <div class="evo-jelly-wrap" id="evoJellyWrap" data-color="pink" data-mood="happy">
+            <div class="evo-jelly" aria-label="A happy, floating cartoon jellyfish">
+              <span class="evo-jelly-sparkle">✦</span>
+              <div class="evo-dome">
+                <span class="evo-face-shine"></span>
+                <span class="evo-eye evo-eye-left"><i></i></span>
+                <span class="evo-eye evo-eye-right"><i></i></span>
+                <span class="evo-cheek evo-cheek-left"></span>
+                <span class="evo-cheek evo-cheek-right"></span>
+                <span class="evo-mouth"></span>
+              </div>
+              <div class="evo-tentacles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <span class="evo-orbit-bubble evo-orbit-one"></span>
+            <span class="evo-orbit-bubble evo-orbit-two"></span>
+            <span class="evo-orbit-bubble evo-orbit-three"></span>
+          </div>
+          <div class="evo-bubble-count" aria-live="polite">🫧 Bubbles collected: <strong id="evoBubbleCount">0</strong></div>
+          <div class="evo-progress">
+            <div class="evo-progress-label"><span>Evolution progress</span><strong id="evoProgressText">0 / 20</strong></div>
+            <div class="evo-progress-track" id="evoProgressTrack" role="progressbar" aria-label="Jellyfish evolution progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+              <span id="evoProgressFill"></span>
+            </div>
+            <p id="evoStageName">Tiny Baby Jellyfish</p>
+          </div>
+          <div class="evo-moods" aria-label="Jellyfish mood meter">
+            <span>Happy <i><b id="evoHappy" style="--mood: 35%"></b></i></span>
+            <span>Brave <i><b id="evoBrave" style="--mood: 25%"></b></i></span>
+            <span>Mischief <i><b id="evoMischief" style="--mood: 20%"></b></i></span>
+          </div>
+        </section>
+
+        <div class="evo-play-area">
+          <section class="evo-picker" id="evoPicker" aria-labelledby="evoPickerTitle">
+            <p class="evo-step">01 · MEET YOUR COMPANION</p>
+            <h3 id="evoPickerTitle">Pick your little buddy!</h3>
+            <p class="evo-picker-copy">Every colour comes with its own little personality.</p>
+            <div class="evo-color-grid" role="group" aria-label="Choose a jellyfish colour">
+              <button class="evo-color-card is-selected" type="button" data-color="pink" aria-pressed="true"><span class="evo-color-orb"></span><strong>Pinkie</strong><small>Bubblegum pink</small></button>
+              <button class="evo-color-card" type="button" data-color="blue" aria-pressed="false"><span class="evo-color-orb"></span><strong>Bloo</strong><small>Ocean blue</small></button>
+              <button class="evo-color-card" type="button" data-color="lavender" aria-pressed="false"><span class="evo-color-orb"></span><strong>Lulu</strong><small>Lavender dream</small></button>
+              <button class="evo-color-card" type="button" data-color="mint" aria-pressed="false"><span class="evo-color-orb"></span><strong>Minty</strong><small>Mint green</small></button>
+              <button class="evo-color-card" type="button" data-color="yellow" aria-pressed="false"><span class="evo-color-orb"></span><strong>Sunny</strong><small>Sunshine yellow</small></button>
+              <button class="evo-color-card" type="button" data-color="rainbow" aria-pressed="false"><span class="evo-color-orb"></span><strong>Rainbow</strong><small>All the colours!</small></button>
+            </div>
+            <button class="evo-start-button" id="evoStart" type="button">Let's play! <span>→</span></button>
+          </section>
+
+          <section class="evo-quiz" id="evoQuiz" aria-labelledby="evoQuestion" hidden>
+            <div class="evo-quiz-top"><p class="evo-step">02 · THE FUN ZONE</p><span id="evoQuestionCount">QUESTION 01 / 20</span></div>
+            <h3 id="evoQuestion">Who is more intelligent?</h3>
+            <p class="evo-answer-hint">Choose wisely. (There is only one scientifically correct answer.)</p>
+            <div class="evo-answers" id="evoAnswers">
+              <button class="evo-answer" type="button" data-answer="poorvi"><span>A</span><strong>Poorvi</strong><small>Obviously correct ✨</small></button>
+              <button class="evo-answer" type="button" data-answer="jeewan"><span>B</span><strong>Jeewan</strong><small>Nice try 😭</small></button>
+            </div>
+            <div class="evo-quiz-footer"><span id="evoCompletedCount">0 questions completed</span><span id="evoPartyHint">Tiny dance party at question 5! 💃</span></div>
+          </section>
+          <div class="evo-start-hint" id="evoStartHint">Your quiz will appear here after you choose a jellyfish. 🫧</div>
+        </div>
+      </div>
+      <div class="evo-sea-floor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </section>
+
+    <div class="evo-celebration" id="evoCelebration" role="dialog" aria-modal="true" aria-labelledby="evoFinalTitle" hidden>
+      <div class="evo-fireworks" id="evoFireworks" aria-hidden="true"></div>
+      <div class="evo-final-card">
+        <div class="evo-final-jelly" aria-hidden="true">
+          <div class="evo-jelly-wrap" id="evoFinalJelly" data-color="pink" data-stage="5" data-mood="happy">
+            <div class="evo-jelly">
+              <span class="evo-jelly-sparkle">✦</span>
+              <div class="evo-dome">
+                <span class="evo-face-shine"></span>
+                <span class="evo-eye evo-eye-left"><i></i></span>
+                <span class="evo-eye evo-eye-right"><i></i></span>
+                <span class="evo-cheek evo-cheek-left"></span>
+                <span class="evo-cheek evo-cheek-right"></span>
+                <span class="evo-mouth"></span>
+              </div>
+              <div class="evo-tentacles"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <h2 id="evoFinalTitle">CONGRATULATIONS!! 🪼🎉</h2>
+        <p>YOUR JELLYFISH HAS FINALLY EVOLVED!</p>
+        <p>You have successfully completed the Poorvi Appreciation Challenge.</p>
+        <p>Your jellyfish has officially reached its FINAL STAGE.</p>
+        <p>IT'S AN ADULT JELLYFISH NOWWW!!</p>
+        <p>And after all that questioning, one thing is scientifically proven:</p>
+        <p class="evo-final-truth">POORVI IS ALWAYS THE ANSWER. 💗</p>
+        <p>Jeewan, thank you for participating in this very important research.</p>
+        <p class="evo-certificate">✧ Officially certified Poorvi Appreciation Jellyfish – Level 100 ✧</p>
+        <button class="evo-hug-button" id="evoHug" type="button">HUG MY ADULT JELLYFISH 🫧</button>
+        <button class="evo-play-again" id="evoPlayAgain" type="button">Play again ↻</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="weather-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
